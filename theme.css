@@ -1,0 +1,241 @@
+/* ZetUp unified theme — Midnight Black / Lime Green / Pure White */
+:root {
+  color-scheme: dark;
+  --midnight: #090B08;
+  --lime: #B8F34A;
+  --pure-white: #FFFFFF;
+  --bg: #090B08;
+  --surface: #141811;
+  --border: #2D3528;
+  --ice-blue: #B8F34A;
+  --green: #B8F34A;
+  --red: #AEB4A8;
+  --white: #FFFFFF;
+  --muted: #A4AA9B;
+  --hair: #2D3528;
+  --price: #B8F34A;
+  --display: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--midnight) !important;
+  background-image: none !important;
+  color: var(--pure-white) !important;
+  font-family: var(--body) !important;
+}
+body { overflow-x: hidden; }
+::selection { background: var(--lime); color: var(--midnight); }
+:focus-visible { outline: 2px solid var(--lime) !important; outline-offset: 3px; }
+
+/* Remove ambient neon, glass gradients and decorative glow layers. */
+.ambient, .nebula, .stars, .stars2, .sky, .flash, .glow { display: none !important; }
+.glass, .case, .nav-inner, .sheet, .bets, .gcard, .empty, .field, .cell,
+.profile-bar, .banner, .stage, .rocket, .mark, .avatar, .avatar-lg,
+.gram-icon, .price, .chip, .sw, .pout, .sheet-title {
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.app { max-width: 520px !important; }
+.topbar { min-height: 46px; }
+.logo { color: var(--pure-white) !important; letter-spacing: -.055em !important; }
+.mark {
+  background: var(--lime) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+}
+.mark svg { stroke: var(--midnight) !important; filter: none !important; }
+.balance-top, .balance-top strong { color: var(--pure-white) !important; }
+.gram-icon {
+  color: var(--lime) !important;
+  background: #171D12 !important;
+  border: 1px solid #465A2A !important;
+}
+.gram-icon svg { stroke: currentColor !important; }
+.avatar {
+  color: var(--pure-white) !important;
+  background: #171B14 !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Home screen */
+.rocket {
+  background: #11150F !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.rocket::before, .rocket::after, .case::before, .case::after,
+.nav-inner::before, .nav-inner::after, .glass::after { display: none !important; }
+.rocket-art { filter: grayscale(1) contrast(1.04) !important; opacity: .88; }
+.rocket-title { color: var(--pure-white) !important; text-shadow: none !important; }
+.mult {
+  color: var(--lime) !important;
+  background: #1A2015 !important;
+  border: 1px solid #3A4829 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+}
+.balance span { color: var(--muted) !important; background: #141811 !important; border-color: var(--border) !important; }
+.balance b { color: var(--pure-white) !important; }
+
+/* Cards and profile */
+.glass, .case, .bets, .gcard, .empty, .ref, .gift, .sheet {
+  background: #141811 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px;
+}
+.case { border-radius: 22px !important; }
+.stage { background: #0E120C !important; border: 1px solid #252D20 !important; }
+.e { filter: grayscale(1) !important; }
+.case-name, .head h1, .block h2, .profile-name, .empty-title, .gcard h3 { color: var(--pure-white) !important; }
+.price, .profile-user, .inv-count { color: var(--lime) !important; background: #1A2015 !important; border: 1px solid #3A4829 !important; }
+.banner { background: #171C13 !important; }
+.banner::before, .banner::after { display: none !important; }
+.banner-mark { stroke: #65734E !important; }
+.profile-bar { background: #141811 !important; border-top: 1px solid var(--border) !important; }
+.avatar-lg { background: #1A2015 !important; border: 2px solid var(--lime) !important; }
+.empty-ico, .gcard .gi { background: #1A2015 !important; border: 1px solid var(--border) !important; }
+.empty-ico svg, .gcard svg { stroke: var(--lime) !important; }
+
+/* Buttons: flat lime primary, quiet monochrome secondary. */
+.btn-primary, .btn-play, .btn-cash, .btn-win, .btn-on, .btn-success {
+  color: var(--midnight) !important;
+  background: var(--lime) !important;
+  border: 1px solid var(--lime) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.btn-primary:active, .btn-play:active { filter: brightness(.94) !important; transform: translateY(1px); }
+.btn-play {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+}
+.btn-ghost, .btn-muted, .btn-cancel, .btn-lose {
+  color: var(--pure-white) !important;
+  background: #1B2018 !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.chip { color: var(--lime) !important; background: #1A2015 !important; border: 1px solid #3A4829 !important; }
+.field, .cell { background: #0F130D !important; border: 1px solid var(--border) !important; }
+.field:focus-within { border-color: var(--lime) !important; }
+.field input { color: var(--pure-white) !important; }
+.sw { background: #242A20 !important; border-color: var(--border) !important; }
+.sw[aria-checked=true] { background: #536F2B !important; border-color: var(--lime) !important; }
+.stp button { color: var(--pure-white) !important; background: #1B2018 !important; border-color: var(--border) !important; }
+
+/* Rocket screen */
+.game { --c: var(--lime) !important; --cg: 184,243,74 !important; }
+.game[data-state=fly] { --c: var(--lime) !important; --cg: 184,243,74 !important; }
+.game[data-state=crash] { --c: var(--pure-white) !important; --cg: 255,255,255 !important; }
+.zone svg { filter: grayscale(1) contrast(1.08) !important; }
+.mult, .game .mult { text-shadow: none !important; }
+.bets { background: #11150F !important; }
+.sheet-bg { background: rgba(0,0,0,.58) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.sheet { background: #11150F !important; border: 1px solid var(--border) !important; }
+.sheet .sheet-title, .sheet .seg, .sheet .cell, .sheet .field, .sheet .gcard {
+  background: #171C13 !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.sheet .chip { color: var(--lime) !important; background: #1A2015 !important; border-color: #3A4829 !important; }
+.timer { background: #252C21 !important; }
+.timer b { background: var(--lime) !important; box-shadow: none !important; }
+
+/* Navigation */
+.nav-inner {
+  background: #11150F !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.35) !important;
+}
+.nav a { color: #A4AA9B !important; }
+.nav a.active { color: var(--lime) !important; background: #1B2115 !important; }
+.nav a.active::after { background: var(--lime) !important; box-shadow: none !important; }
+.nav svg { stroke: currentColor !important; filter: none !important; }
+.nav a.active svg { stroke: var(--lime) !important; }
+
+.muted, .empty-sub, .head p, .hello p, .ref p, .demo-note { color: var(--muted) !important; }
+.demo-note {
+  margin: 10px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #11150F;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* Minimal launch overlay: former splash screen has been merged into the app. */
+.zetup-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--midnight);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.zetup-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-mark {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--lime);
+  color: var(--midnight);
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+.loader-name { color: var(--pure-white); font-size: 25px; font-weight: 800; letter-spacing: -.06em; }
+.loader-caption { color: var(--muted); font-size: 9px; letter-spacing: .18em; }
+
+@media (max-width: 390px) {
+  .app { padding-left: 16px !important; padding-right: 16px !important; }
+  .nav-inner { width: calc(100% - 32px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Additional flat-color overrides for remaining legacy decorative elements. */
+.rocket-bottom { background: #090B08 !important; }
+.scrim, .vignette, .rocket::before, .rocket::after,
+.profile::before, .stage::after { display: none !important; }
+.pav {
+  color: var(--pure-white) !important;
+  background: #1A2015 !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.rd, .rd.r, .rd.g, .rd.b, .rd.p, .rd.y, .rd:first-child {
+  color: var(--lime) !important;
+  background: #1A2015 !important;
+  border: 1px solid #3A4829 !important;
+  box-shadow: none !important;
+}
+.pout.win, .pmul { color: var(--lime) !important; }
+.pout.lose { color: var(--muted) !important; }
+.sheet .seg button.on {
+  color: var(--midnight) !important;
+  background: var(--lime) !important;
+  box-shadow: none !important;
+}
+.ref-pct, .ref-link { background: #1A2015 !important; color: var(--lime) !important; border-color: var(--border) !important; box-shadow: none !important; }
