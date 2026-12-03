@@ -1,0 +1,141 @@
+/* ZetUp global design system — Midnight Black / Lime Green / Pure White */
+:root{
+  color-scheme:dark;
+  --midnight:#090B08;
+  --lime:#B8F34A;
+  --pure-white:#FFFFFF;
+  --bg:#090B08;
+  --surface:#141811;
+  --surface-2:#1A2015;
+  --border:#30382A;
+  --ice-blue:#B8F34A;
+  --green:#B8F34A;
+  --red:#FFFFFF;
+  --white:#FFFFFF;
+  --muted:#A5AC9B;
+  --hair:#30382A;
+  --price:#B8F34A;
+  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html,body{background:var(--midnight)!important;color:var(--pure-white)!important;font-family:var(--body)!important;background-image:none!important}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:var(--midnight)}
+:focus-visible{outline:2px solid var(--lime)!important;outline-offset:3px}
+*,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ambient,.nebula,.stars,.stars2,.sky,.flash,.glow,.vignette,.scrim{display:none!important}
+.app{max-width:520px!important}
+/* Neutralize old blue/purple/teal accents and old gradient treatments on every page. */
+.mark,.auth-logo{background:var(--lime)!important;border:1px solid var(--lime)!important;color:var(--midnight)!important;border-radius:12px!important}
+.mark svg,.auth-logo svg{stroke:var(--midnight)!important;filter:none!important}
+.logo,.head h1,.hello h1,.block h2,.profile-name,.case-name,.rocket-title,.empty-title,.gcard h3,.sheet-title{font-family:var(--body)!important;color:var(--pure-white)!important;letter-spacing:-.035em!important}
+.balance-top,.balance-top strong{color:var(--pure-white)!important}
+.balance-top{cursor:pointer;user-select:none;border-radius:12px;padding:6px 8px;transition:background .15s ease}
+.balance-top:active{background:var(--surface-2)!important}
+.gram-icon,.chip,.price,.profile-user,.inv-count,.ref-pct{color:var(--lime)!important;background:var(--surface-2)!important;border:1px solid #3A4829!important}
+.gram-icon svg{stroke:currentColor!important}
+.avatar,.avatar-lg{background:var(--surface-2)!important;border-color:var(--border)!important;color:var(--pure-white)!important}
+.rocket,.case,.glass,.bets,.gcard,.empty,.ref,.gift,.sheet,.nav-inner,.profile-card,.stat-card,.history-item,.task-card{background:var(--surface)!important;border:1px solid var(--border)!important;border-radius:18px!important}
+.rocket{background:#11150F!important}
+.rocket::before,.rocket::after,.case::before,.case::after,.nav-inner::before,.nav-inner::after,.glass::after,.banner::before,.banner::after{display:none!important}
+.rocket-art{filter:grayscale(1)!important;opacity:.92}
+.stage,.field,.cell,.input,.form-control{background:#0F130D!important;border:1px solid var(--border)!important;color:var(--pure-white)!important}
+.e{filter:grayscale(.35)!important}
+.banner,.profile-bar,.sheet-title,.sheet .seg,.sheet .cell,.sheet .field,.sheet .gcard{background:#171C13!important;border-color:var(--border)!important}
+.banner-mark{stroke:var(--lime)!important;opacity:.32}
+.empty-ico,.gcard .gi{background:var(--surface-2)!important;border:1px solid var(--border)!important}
+.empty-ico svg,.gcard svg{stroke:var(--lime)!important}
+.btn-primary,.btn-play,.btn-cash,.btn-win,.btn-on,.btn-success,.button-primary{color:var(--midnight)!important;background:var(--lime)!important;border:1px solid var(--lime)!important;border-radius:14px!important}
+.btn-primary:active,.btn-play:active{filter:brightness(.94)!important;transform:translateY(1px)}
+.btn-ghost,.btn-muted,.btn-cancel,.btn-lose,.button-secondary{color:var(--pure-white)!important;background:#1B2018!important;border:1px solid var(--border)!important}
+.chip{background:var(--surface-2)!important}
+.nav a{color:var(--muted)!important}
+.nav a.active{color:var(--lime)!important;background:#1B2115!important}
+.nav a.active::after{background:var(--lime)!important}
+.nav svg,.nav a.active svg{stroke:currentColor!important;filter:none!important}
+.mult{color:var(--lime)!important;background:var(--surface-2)!important;border:1px solid #3A4829!important;animation:none!important}
+.game,.game[data-state=fly]{--c:var(--lime)!important;--cg:184,243,74!important}
+.game[data-state=crash]{--c:#FFFFFF!important;--cg:255,255,255!important}
+.timer b{background:var(--lime)!important;color:var(--midnight)!important}
+.rocket-bottom{background:var(--midnight)!important}
+/* Make all old accent declarations converge to the three requested colors. */
+[style*="#72C9FF"],[style*="#86D2FF"],[style*="#5DB8EC"],[style*="#93A9C1"],[style*="114,201,255"],[style*="114, 201, 255"]{color:var(--lime)!important;border-color:var(--border)!important}
+/* Launch-time Telegram auth gate */
+#zetup-auth{position:fixed;inset:0;z-index:100000;background:var(--midnight);display:flex;align-items:center;justify-content:center;padding:28px;text-align:center}
+#zetup-auth[hidden]{display:none!important}
+.auth-card{width:100%;max-width:360px;padding:28px 22px;background:var(--surface);border:1px solid var(--border);border-radius:22px}
+.auth-card h1{font-family:var(--body)!important;font-size:23px;margin-bottom:9px;color:var(--pure-white)}
+.auth-card p{color:var(--muted);font-size:14px;line-height:1.55}
+.auth-card button{margin-top:18px;width:100%;height:48px;border:0;border-radius:13px;background:var(--lime);color:var(--midnight);font-weight:800;font-size:14px}
+/* Gift-only balance / top-up panel */
+.wallet-overlay{position:fixed;inset:0;z-index:100100;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.68)}
+.wallet-overlay[hidden]{display:none!important}
+.wallet-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:default}
+.wallet-sheet{position:relative;z-index:1;width:min(100%,480px);max-height:min(88svh,760px);overflow:auto;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));border:1px solid var(--border);border-radius:26px;background:#11150F;color:var(--pure-white);animation:wallet-in .2s ease-out}
+.wallet-grabber{width:42px;height:4px;border-radius:9px;background:#56604A;margin:0 auto 18px}
+.wallet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.wallet-eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--lime)}
+.wallet-head h2{font-size:25px;letter-spacing:-.045em;margin-top:3px}
+.wallet-close{width:36px;height:36px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--pure-white);font-size:24px;line-height:1;cursor:pointer}
+.wallet-balance-card{padding:19px;border:1px solid #39472B;border-radius:19px;background:#171E11;margin-bottom:22px}
+.wallet-balance-label,.wallet-balance-note{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+.wallet-balance-value{display:flex;align-items:center;gap:9px;margin:8px 0 3px}
+.wallet-balance-value strong{font-size:36px;letter-spacing:-.06em;color:var(--pure-white)}
+.wallet-gram{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--lime);color:var(--midnight);font-weight:900;font-size:13px}
+.wallet-section-title{font-size:13px;font-weight:800;margin:0 0 10px}
+.wallet-method{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #3A4829;border-radius:17px;background:var(--surface-2)}
+.wallet-method-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:#29351B;font-size:22px}
+.wallet-method-copy{display:flex;flex:1;flex-direction:column;gap:4px}
+.wallet-method-copy strong{font-size:14px}
+.wallet-method-copy span{font-size:11px;line-height:1.45;color:var(--muted)}
+.wallet-method-check{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--midnight);font-size:13px;font-weight:900}
+.wallet-notice{display:flex;gap:10px;margin:13px 0 16px;padding:13px;border:1px solid var(--border);border-radius:15px;background:#151912}
+.wallet-notice-dot{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--lime)}
+.wallet-notice strong{font-size:12px;color:var(--lime)}
+.wallet-notice p{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.5}
+.wallet-action{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:49px;padding:12px 16px;border-radius:14px;background:var(--lime);color:var(--midnight)!important;text-decoration:none;font-size:13px;font-weight:900}
+.wallet-action.is-disabled{opacity:.55;cursor:not-allowed}
+.wallet-footnote{margin:12px 4px 0;color:#818A78;font-size:10px;line-height:1.5;text-align:center}
+body.wallet-open{overflow:hidden}
+@keyframes wallet-in{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.nav [data-lucide]{width:18px;height:18px;stroke-width:1.9}
+.btn [data-lucide]{width:16px;height:16px;stroke-width:2}
+@media(min-width:600px){.wallet-overlay{align-items:center}.wallet-sheet{border-radius:26px}}
+@media(max-width:390px){.app{padding-left:16px!important;padding-right:16px!important}.nav-inner{width:calc(100% - 32px)!important}.wallet-sheet{padding-left:17px;padding-right:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Home game catalogue — Midnight Black / Lime Green / Pure White */
+.games-section{margin-top:28px}
+.games-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 2px 16px}
+.games-eyebrow{display:block;margin-bottom:5px;color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.18em}
+.games-heading h2{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.055em;color:var(--pure-white)}
+.games-heading p{margin-top:6px;color:var(--muted);font-size:12px}
+.games-count{margin-bottom:3px;color:#78816F;font-size:9px;font-weight:800;letter-spacing:.12em}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{position:relative;display:flex;min-width:0;min-height:244px;flex-direction:column;overflow:hidden;text-decoration:none;color:var(--pure-white);border:1px solid var(--border);border-radius:21px;background:#11150F;transition:transform .16s ease,border-color .16s ease}
+.game-card:active{transform:scale(.985)}
+.game-card:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.game-card-art{position:relative;display:grid;place-items:center;height:132px;overflow:hidden;background:#10140E;border-bottom:1px solid rgba(184,243,74,.10)}
+.game-card-art>i{position:relative;z-index:2;width:67px;height:67px;color:var(--lime);stroke-width:1.35;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.game-card-rocket .game-card-art{background:radial-gradient(ellipse at 50% 68%,rgba(184,243,74,.13),transparent 62%),#10140E}
+.game-card-gifts .game-card-art{background:radial-gradient(ellipse at 50% 70%,rgba(184,243,74,.12),transparent 62%),#10140E}
+.game-orbit{position:absolute;border:1px solid rgba(184,243,74,.18);border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:170px;height:68px}.orbit-two{width:138px;height:54px;transform:rotate(35deg);border-color:rgba(255,255,255,.09)}
+.game-art-spark,.gift-spark{position:absolute;color:var(--lime);font-size:19px}
+.spark-one{top:24px;right:28px}.spark-two{left:28px;bottom:22px;font-size:28px;color:#FFFFFF}
+.gift-card-glow{position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(184,243,74,.09);filter:blur(22px)}
+.gift-spark-one{top:25px;left:30px}.gift-spark-two{right:27px;bottom:23px;color:#FFFFFF}
+.game-card-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:13px 13px 14px}
+.game-card-kicker{color:var(--lime);font-size:8px;font-weight:800;letter-spacing:.16em}
+.game-card-info strong{margin-top:5px;font-size:14px;line-height:1.25;font-weight:800;letter-spacing:-.025em}
+.game-card-desc{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.45}
+.game-card-cta{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:13px;color:var(--lime);font-size:11px;font-weight:800}
+.game-card-cta i{width:13px;height:13px;stroke-width:2.2}
+.games-coming-soon{display:flex;align-items:center;gap:11px;margin-top:13px;padding:13px;border:1px dashed #30382A;border-radius:16px;background:#0E110C}
+.coming-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#1A2015;color:var(--lime)}
+.coming-icon i{width:17px;height:17px}
+.games-coming-soon strong{display:block;color:var(--pure-white);font-size:11px}
+.games-coming-soon p{margin-top:3px;color:var(--muted);font-size:9px}
+.coming-tag{margin-left:auto;color:var(--lime);font-size:8px;font-weight:900;letter-spacing:.12em}
+@media(max-width:360px){.games-grid{gap:9px}.game-card{min-height:230px}.game-card-art{height:118px}.game-card-info{padding:11px}.game-card-info strong{font-size:12px}}
