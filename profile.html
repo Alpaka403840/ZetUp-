@@ -1,0 +1,84 @@
+<div class="screen" id="screen-profile"><div aria-hidden="true" class="ambient"><i class="o1"></i><i class="o2"></i></div><main class="app">
+<!-- Шапка: баланс единый, только в Gram -->
+<header class="topbar">
+<div class="brand">
+<div aria-hidden="true" class="mark"><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M6 8.5h20L6 23.5h20" stroke-width="4.2"></path><path d="M9 5.5h14" opacity=".65" stroke-width="2"></path></svg></div>
+<div class="logo">ZetUp</div>
+</div>
+<div class="user-meta">
+<div aria-label="Баланс: 0 Gram" class="balance-top">
+<strong id="topBalance">0</strong>
+<span aria-hidden="true" class="gram-icon">
+<svg viewbox="0 0 24 24"><path d="M4.2 8.2 8.1 3.5h7.8l3.9 4.7L12 20.5 4.2 8.2Z"></path><path d="M4.2 8.2h15.6M8.1 3.5 12 20.5l3.9-17"></path></svg>
+</span>
+</div>
+<div aria-label="Профиль" class="avatar" id="avatar"><span id="initial">И</span></div>
+</div>
+</header>
+<!-- Профиль пользователя: баннер на фоне, снизу стеклянная панель -->
+<section aria-label="Профиль пользователя" class="profile glass">
+<div aria-hidden="true" class="banner">
+<svg class="banner-mark" viewbox="0 0 32 32"><path d="M6 8.5h20L6 23.5h20"></path><path d="M9 5.5h14" opacity=".65"></path></svg>
+</div>
+<div class="profile-bar">
+<div class="avatar-lg" id="avatarLg"><span id="initialLg">И</span></div>
+<div class="profile-info">
+<h1 class="profile-name" id="name">Игрок</h1>
+<p class="profile-user" id="username">@username</p>
+</div>
+</div>
+</section>
+<!-- Инвентарь -->
+<section aria-label="Инвентарь" class="block inv">
+<div class="inv-head"><h2>Инвентарь</h2><span class="inv-count" id="giftsCount">0</span></div>
+<div class="empty glass" id="giftsEmpty">
+<div aria-hidden="true" class="empty-ico">
+<svg viewbox="0 0 24 24"><rect height="3.5" rx="1" width="17" x="3.5" y="8.5"></rect><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"></path><path d="M12 8.5v12"></path><path d="M12 8.5C10 8.5 7.5 7.8 7.5 5.9 7.5 4.5 9 4 10 4.5c1.1.6 2 2.2 2 4zm0 0c2 0 4.5-.7 4.5-2.6 0-1.4-1.5-1.9-2.5-1.4-1.1.6-2 2.2-2 4z"></path></svg>
+</div>
+<div>
+<div class="empty-title">Пока пусто</div>
+<p class="empty-sub">Тут будут твои подарки из Telegram</p>
+</div>
+</div>
+<div class="gifts-grid" hidden="" id="giftsGrid"></div>
+</section>
+<!-- Реферальная система -->
+<section aria-label="Реферальная система" class="block">
+<h2>Реферальная система</h2>
+<div class="ref glass">
+<div class="ref-head">
+<div aria-hidden="true" class="ref-pct">10%</div>
+<div>
+<div class="ref-title">Приглашай друзей</div>
+<p class="ref-text">Получай 10% от каждого депозита тех, кто зашёл по твоей ссылке</p>
+</div>
+</div>
+<div aria-label="Твоя реферальная ссылка" class="ref-link"><span id="refLink">t.me/ZetUpBot?startapp=ref_123456</span></div>
+<div class="ref-actions">
+<button class="btn btn-primary" id="copyBtn" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="11" rx="2.5" width="11" x="9" y="9"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg>
+<span class="btn-label">Копировать</span>
+</button>
+<button class="btn btn-ghost" id="shareBtn" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"></path><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"></path></svg>
+<span class="btn-label">Поделиться</span>
+</button>
+</div>
+<div class="ref-stats">
+<div class="stat">
+<div class="stat-label">Приглашено</div>
+<div class="stat-value"><span id="refCount">0</span></div>
+</div>
+<div class="stat">
+<div class="stat-label">Заработано</div>
+<div class="stat-value">
+<span id="refEarned">0.00</span>
+<span aria-hidden="true" class="gram-icon">
+<svg viewbox="0 0 24 24"><path d="M4.2 8.2 8.1 3.5h7.8l3.9 4.7L12 20.5 4.2 8.2Z"></path><path d="M4.2 8.2h15.6M8.1 3.5 12 20.5l3.9-17"></path></svg>
+</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main></div>
