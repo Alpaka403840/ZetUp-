@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ZetUp</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading" class="screen active">
+  <svg class="logo-svg" viewBox="0 0 120 120" fill="none">
+    <path d="M28 28 H94 L28 92 H94" stroke="#4C7DFF" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" pathLength="1" class="logo-path" />
+  </svg>
+  <h1 class="logo-text">ZetUp</h1>
+</div>
+
+<div id="app" class="screen">
+  <div class="page active" id="page-home">
+    <header class="top"><span class="brand">ZetUp</span><div class="avatar" id="avatar">?</div></header>
+    <h2 class="greet">Привет, <span id="uname">друг</span></h2>
+    <p class="sub">Играй. Открывай. Исследуй.</p>
+    <div class="glass rocket-card" onclick="go('rocket')">
+      <div class="glow"></div><div class="rocket-anim">🚀</div>
+      <h3>Rocket</h3><p class="sub">Взлетай и забирай своё</p>
+      <button class="btn">Играть</button>
+    </div>
+    <h3 class="section-title">Последние раунды</h3>
+    <div class="glass history" id="home-history"><span class="pill blue">1.2x</span></div>
+  </div>
+
+  <div class="page" id="page-cases">
+    <header class="top"><span class="brand">ZetUp</span><div class="avatar" id="avatar2">?</div></header>
+    <h1 class="title">Кейсы</h1>
+    <div class="grid2">
+      <div class="glass case"><div class="case-emoji">🌌</div><h4>Cosmos</h4><div class="price">10 Gram</div><button class="btn">Открыть</button></div>
+      <div class="glass case"><div class="case-emoji">💎</div><h4>Neon</h4><div class="price">50 Gram</div><button class="btn">Открыть</button></div>
+      <div class="glass case"><div class="case-emoji">🪐</div><h4>Galaxy</h4><div class="price">100 Gram</div><button class="btn">Открыть</button></div>
+      <div class="glass case"><div class="case-emoji">👑</div><h4>Legend</h4><div class="price">500 Gram</div><button class="btn">Открыть</button></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-rocket">
+    <header class="top"><span class="brand">ZetUp</span><div class="avatar" id="avatar3">?</div></header>
+    <div class="glass game-area">
+      <div class="status" id="status">Ожидание</div>
+      <div class="r-emoji" id="r-emoji">🚀</div>
+      <div class="mult" id="mult">1.00x</div>
+      <div class="seed" id="hash"></div>
+    </div>
+    <div class="glass bet-area">
+      <input type="number" id="bet-inp" value="0.5" step="0.1">
+      <button class="btn" id="bet-btn" onclick="placeBet()">Поставить</button>
+    </div>
+    <div class="history" id="r-history"></div>
+  </div>
+
+  <div class="page" id="page-profile">
+    <header class="top"><span class="brand">ZetUp</span><div class="avatar" id="avatar4">?</div></header>
+    <div class="prof-head">
+      <div class="avatar big" id="avatar5">?</div>
+      <h2 id="uname2">друг</h2><p id="utag"></p>
+    </div>
+    <div class="grid2">
+      <div class="glass bal"><span>Gram</span><h3 id="bal-ton" style="color:#4C7DFF">0.00</h3></div>
+      <div class="glass bal"><span>USDT</span><h3 id="bal-usdt" style="color:#72F0C0">0.00</h3></div>
+    </div>
+    <button class="btn" style="margin-top:20px">Пополнить</button>
+    <h3 class="section-title">Инвентарь</h3>
+    <div id="inv" class="grid2"><div class="glass empty">Пусто</div></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="go('home')"><span>🏠</span>Главная</div>
+    <div class="nav-item" onclick="go('cases')"><span>🎁</span>Кейсы</div>
+    <div class="nav-item" onclick="go('rocket')"><span>🚀</span>Rocket</div>
+    <div class="nav-item" onclick="go('profile')"><span>👤</span>Профиль</div>
+  </nav>
+</div>
+
+<script>
+const API = "http://localhost:8000"; // Замени на ngrok URL
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const initData = tg?.initData || "";
+
+let status = 'waiting', cashedOut = false, betPlaced = false;
+
+setTimeout(() => {
+  document.getElementById('loading').classList.remove('active');
+  document.getElementById('app').classList.add('active');
+  initUser();
+}, 2500);
+
+async function initUser() {
+  const u = tg?.initDataUnsafe?.user;
+  if (!u) return;
+  document.getElementById('uname').textContent = u.first_name;
+  document.getElementById('uname2').textContent = u.first_name;
+  document.getElementById('utag').textContent = u.username ? '@' + u.username : '';
+  ['avatar','avatar2','avatar3','avatar4','avatar5'].forEach(id => {
+    const el = document.getElementById(id);
+    if (u.photo_url) el.innerHTML = `<img src="${u.photo_url}">`;
+    else el.textContent = u.first_name[0];
+  });
+  fetchData();
+  connectWS();
+}
+
+async function fetchData() {
+  try {
+    const req = await fetch(`${API}/api/profile`, { headers: {'X-Init-Data': initData} });
+    if (req.ok) {
+      const d = await req.json();
+      document.getElementById('bal-ton').textContent = d.balance_ton.toFixed(2);
+      document.getElementById('bal-usdt').textContent = d.balance_usdt.toFixed(2);
+    }
+  } catch(e){}
+}
+
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+}
+
+let ws;
+function connectWS() {
+  ws = new WebSocket(API.replace('http', 'ws') + "/api/rocket/ws");
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.type === 'round_start') { status='waiting'; setUI(1, 'blue'); betPlaced=false; cashedOut=false; document.getElementById('hash').textContent = 'hash: ' + m.hash.slice(0,12)+'...'; }
+    if (m.type === 'flying') { status='flying'; setUI(m.multiplier, 'mint'); }
+    if (m.type === 'tick') { setUI(m.multiplier, 'mint'); }
+    if (m.type === 'crashed') { status='crashed'; setUI(m.crash, 'pink'); addHist(m.crash); fetchData(); }
+  };
+  ws.onclose = () => setTimeout(connectWS, 2000);
+}
+
+function setUI(m, color) {
+  document.getElementById('mult').textContent = m.toFixed(2) + 'x';
+  document.getElementById('mult').style.color = `var(--${color})`;
+  document.getElementById('r-emoji').style.animation = status === 'flying' ? 'float 1s infinite' : 'none';
+  document.getElementById('status').textContent = status === 'flying' ? 'Полёт' : status === 'crashed' ? 'Краш' : 'Ожидание';
+  const btn = document.getElementById('bet-btn');
+  if (betPlaced && status === 'flying') { btn.textContent = 'Забрать'; btn.onclick = cashout; btn.style.background = 'var(--mint)'; }
+  else if (!betPlaced) { btn.textContent = 'Поставить'; btn.onclick = placeBet; btn.style.background = 'var(--blue)'; }
+}
+
+function addHist(val) {
+  const el = document.getElementById('r-history');
+  el.insertAdjacentHTML('afterbegin', `<div class="pill ${val>5?'pink':val>2?'mint':'blue'}">${val.toFixed(2)}x</div>`);
+}
+
+async function placeBet() {
+  const amt = parseFloat(document.getElementById('bet-inp').value);
+  if (!amt) return;
+  try {
+    await fetch(`${API}/api/rocket/bet`, {
+      method: 'POST', headers: {'Content-Type': 'application/json','X-Init-Data': initData},
+      body: JSON.stringify({amount: amt})
+    });
+    betPlaced = true;
+  } catch(e){}
+}
+
+async function cashout() {
+  try {
+    const r = await fetch(`${API}/api/rocket/cashout`, { method: 'POST', headers: {'X-Init-Data': initData} });
+    if (r.ok) { cashedOut = true; betPlaced = false; fetchData(); }
+  } catch(e){}
+}
+</script>
+</body>
+</html>
